@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Records</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 text-gray-900 p-6">
+  <div class="max-w-4xl mx-auto bg-white p-6 rounded shadow">
+    <h1 class="text-3xl font-bold mb-6 text-center">Student Records</h1>
+
+    <!-- Flash Message -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="p-3 mb-4 text-white rounded {{ 'bg-green-500' if category=='success' else 'bg-red-500' }}">
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <a href="/add" class="inline-block bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded mb-4">+ Add Student</a>
+
+    <table class="w-full border mt-4">
+      <thead>
+        <tr class="bg-gray-200 text-left">
+          <th class="p-2 border">ID</th>
+          <th class="p-2 border">Name</th>
+          <th class="p-2 border">Roll No.</th>
+          <th class="p-2 border">Class</th>
+          <th class="p-2 border">Marks</th>
+          <th class="p-2 border">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for student in students %}
+        <tr class="hover:bg-gray-100">
+          <td class="p-2 border">{{ student[0] }}</td>
+          <td class="p-2 border">{{ student[1] }}</td>
+          <td class="p-2 border">{{ student[2] }}</td>
+          <td class="p-2 border">{{ student[3] }}</td>
+          <td class="p-2 border">{{ student[4] }}</td>
+          <td class="p-2 border">
+            <a href="/edit/{{ student[0] }}" class="text-blue-600 hover:underline">Edit</a> |
+            <a href="/delete/{{ student[0] }}" class="text-red-600 hover:underline">Delete</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
